@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 px-0 sidebar">
+                <div class="d-flex flex-column">
+                    <div class="p-3">
+                        <h5 class="text-white mb-4">
+                            <i class="fas fa-book me-2"></i>
+                            Biblioteca Admin
+                        </h5>
+                        <nav class="nav flex-column">
+                            <a class="nav-link active" href="/admin">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                            <a class="nav-link" href="/admin/estudiantes">
+                                <i class="fas fa-user-graduate me-2"></i>Estudiantes
+                            </a>
+                            <a class="nav-link" href="/admin/libros">
+                                <i class="fas fa-book me-2"></i>Libros
+                            </a>
+                            <a class="nav-link" href="/admin/autores">
+                                <i class="fas fa-user-edit me-2"></i>Autores
+                            </a>
+                            <a class="nav-link" href="/admin/ejemplares">
+                                <i class="fas fa-copy me-2"></i>Ejemplares
+                            </a>
+                            <a class="nav-link" href="/admin/prestamos">
+                                <i class="fas fa-handshake me-2"></i>Préstamos
+                            </a>
+                            <a class="nav-link" href="/admin/multas">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Multas
+                            </a>
+                            <a class="nav-link" href="/admin/motivos-multa">
+                                <i class="fas fa-list me-2"></i>Motivos Multa
+                            </a>
+                            <a class="nav-link" href="/admin/estados-multa">
+                                <i class="fas fa-tags me-2"></i>Estados Multa
+                            </a>
+                            <div class="nav-link">
+                                <i class="fas fa-history me-2"></i>Auditorías
+                                <div class="ms-3 mt-2">
+                                    <a class="nav-link py-1" href="/admin/auditorias-devoluciones">Devoluciones</a>
+                                    <a class="nav-link py-1" href="/admin/auditorias-titulos">Títulos</a>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+                    <div>
+                        <a href="/" class="btn btn-outline-primary">
+                            <i class="fas fa-home me-2"></i>Ir a API
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Estudiantes</h5>
+                                        <h3 th:text="${estudiantesCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-user-graduate fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Libros</h5>
+                                        <h3 th:text="${librosCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-book fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Autores</h5>
+                                        <h3 th:text="${autoresCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-user-edit fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Ejemplares</h5>
+                                        <h3 th:text="${ejemplaresCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-copy fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Préstamos</h5>
+                                        <h3 th:text="${prestamosCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-handshake fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-secondary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h5 class="card-title">Multas</h5>
+                                        <h3 th:text="${multasCount}">0</h3>
+                                    </div>
+                                    <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-clock me-2"></i>Préstamos Recientes</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li th:each="prestamo : ${recentPrestamos}" class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <strong th:text="${prestamo.estudiante.nombre + ' ' + prestamo.estudiante.apellido}"></strong>
+                                                <br>
+                                                <small class="text-muted" th:text="${#temporals.format(prestamo.fechaPrestamo, 'dd/MM/yyyy')}"></small>
+                                            </div>
+                                            <span th:class="'badge ' + (${prestamo.estado} == 'Activo' ? 'bg-success' : 'bg-secondary')" th:text="${prestamo.estado}"></span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Multas Recientes</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li th:each="multa : ${recentMultas}" class="list-group-item">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <strong th:text="${multa.prestamo.estudiante.nombre + ' ' + multa.prestamo.estudiante.apellido}"></strong>
+                                                <br>
+                                                <small class="text-muted" th:text="${'$' + multa.monto + ' - ' + #temporals.format(multa.fechaMulta, 'dd/MM/yyyy')}"></small>
+                                            </div>
+                                            <span th:class="'badge ' + (${multa.estado != null ? multa.estado.descripcion : 'N/A'} == 'Pendiente' ? 'bg-warning' : 'bg-success')" th:text="${multa.estado != null ? multa.estado.descripcion : 'N/A'}"></span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-bolt me-2"></i>Acciones Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <a href="/admin/estudiantes" class="btn btn-primary w-100">
+                                    <i class="fas fa-plus me-2"></i>Agregar Estudiante
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/admin/libros" class="btn btn-success w-100">
+                                    <i class="fas fa-plus me-2"></i>Agregar Libro
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/admin/autores" class="btn btn-info w-100">
+                                    <i class="fas fa-plus me-2"></i>Agregar Autor
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a href="/admin/prestamos" class="btn btn-warning w-100">
+                                    <i class="fas fa-eye me-2"></i>Ver Préstamos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

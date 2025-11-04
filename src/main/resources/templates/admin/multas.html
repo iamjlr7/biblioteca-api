@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Multas - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .table th {
+            background-color: #f8f9fa;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.875em;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-paid {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 px-0 sidebar">
+                <div class="d-flex flex-column">
+                    <div class="p-3">
+                        <h5 class="text-white mb-4">
+                            <i class="fas fa-book me-2"></i>
+                            Biblioteca Admin
+                        </h5>
+                        <nav class="nav flex-column">
+                            <a class="nav-link" href="/admin">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                            <a class="nav-link" href="/admin/estudiantes">
+                                <i class="fas fa-user-graduate me-2"></i>Estudiantes
+                            </a>
+                            <a class="nav-link" href="/admin/libros">
+                                <i class="fas fa-book me-2"></i>Libros
+                            </a>
+                            <a class="nav-link" href="/admin/autores">
+                                <i class="fas fa-user-edit me-2"></i>Autores
+                            </a>
+                            <a class="nav-link" href="/admin/ejemplares">
+                                <i class="fas fa-copy me-2"></i>Ejemplares
+                            </a>
+                            <a class="nav-link" href="/admin/prestamos">
+                                <i class="fas fa-handshake me-2"></i>Préstamos
+                            </a>
+                            <a class="nav-link active" href="/admin/multas">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Multas
+                            </a>
+                            <a class="nav-link" href="/admin/motivos-multa">
+                                <i class="fas fa-list me-2"></i>Motivos Multa
+                            </a>
+                            <a class="nav-link" href="/admin/estados-multa">
+                                <i class="fas fa-tags me-2"></i>Estados Multa
+                            </a>
+                            <div class="nav-link">
+                                <i class="fas fa-history me-2"></i>Auditorías
+                                <div class="ms-3 mt-2">
+                                    <a class="nav-link py-1" href="/admin/auditorias-devoluciones">Devoluciones</a>
+                                    <a class="nav-link py-1" href="/admin/auditorias-titulos">Títulos</a>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-exclamation-triangle me-2"></i>Gestión de Multas</h2>
+                </div>
+
+                <!-- Fines Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Lista de Multas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Estudiante</th>
+                                        <th>Monto</th>
+                                        <th>Fecha</th>
+                                        <th>Motivo</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="multa : ${multas}">
+                                        <td th:text="${multa.idMulta}"></td>
+                                        <td th:text="${multa.prestamo.estudiante.nombre + ' ' + multa.prestamo.estudiante.apellido}"></td>
+                                        <td th:text="${'$' + multa.monto}"></td>
+                                        <td th:text="${#temporals.format(multa.fechaMulta, 'dd/MM/yyyy')}"></td>
+                                        <td th:text="${multa.motivo != null ? multa.motivo.descripcion : 'N/A'}"></td>
+                                        <td>
+                                            <span th:class="'status-badge ' + (${multa.estado != null ? multa.estado.descripcion : 'N/A'} == 'Pendiente' ? 'status-pending' : (${multa.estado != null ? multa.estado.descripcion : 'N/A'} == 'Pagada' ? 'status-paid' : 'status-cancelled'))"
+                                                  th:text="${multa.estado != null ? multa.estado.descripcion : 'N/A'}"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
