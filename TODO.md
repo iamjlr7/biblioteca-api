@@ -1,40 +1,21 @@
-# TODO: Add CRUD Operations to Admin UI for Motivos de Multa and Estados de Multa
+# Pagination Implementation Plan
 
-## Tasks
-- [x] Update AdminController.java to add POST methods for create, update, delete for motivos-multa and estados-multa
-- [x] Create motivo-multa-form.html template for editing motivos
-- [x] Create estado-multa-form.html template for editing estados
-- [x] Update motivos-multa.html to add "Agregar" button, "Editar" and "Eliminar" buttons in table, with modals for create and delete
-- [x] Update estados-multa.html to add "Agregar" button, "Editar" and "Eliminar" buttons in table, with modals for create and delete
+## Completed Tasks
+- [x] Create TODO.md file
+- [x] Update estudiantes.html template to include pagination controls
 
-## Followup Steps
-- [x] Run the application and test creating/editing/deleting motivos and estados via admin UI
-- [x] Verify API endpoints still work correctly
-- [x] Check for any errors in logs
-
-# TODO: Fix Thymeleaf Date Formatting in Audit Templates
-
-## Tasks
-- [x] Change #temporals.format to #dates.format in auditorias-devoluciones.html for all date fields
-- [x] Change #temporals.format to #dates.format in auditorias-titulos.html for modifiedEn field
-
-## Followup Steps
-- [x] Run the application and verify audit pages display dates correctly without errors
-- [x] Check for any Thymeleaf errors in logs
-- [x] Fixed Thymeleaf date formatting by using #dates.format instead of #temporals.format for all date fields
-- [x] Application restarted successfully and audit pages load without errors
-
-# TODO: Fix idEstado to idEstadoMulta in EstadoMulta Entity and Related Files
-
-## Tasks
-- [x] Update EstadoMulta.java model to use idEstadoMulta instead of idEstado
-- [x] Update estados-multa.html template to use idEstadoMulta in Thymeleaf expressions
-- [x] Update estado-multa-form.html template to use idEstadoMulta in Thymeleaf expressions
-- [x] Update EstadoMultaController.java to use setIdEstadoMulta instead of setIdEstado
-- [x] Update AdminController.java to use setIdEstadoMulta in actualizarEstadoMulta method
-
-## Followup Steps
-- [x] Run the application and test CRUD operations for estados-multa via admin UI
-- [x] Verify API endpoints still work correctly
-- [x] Check for any errors in logs
-- [x] Application restarted successfully after changes
+## Pending Tasks
+- [ ] Update AdminController.java to use Pageable for remaining admin GET methods (motivos-multa, estados-multa, auditorias-devoluciones, auditorias-titulos)
+- [x] Update LibroRepo.java to add findByEditorial method with Pageable
+- [ ] Update libros.html template to include pagination controls (preserve editorial filter)
+- [ ] Update autores.html template to include pagination controls
+- [ ] Update ejemplares.html template to include pagination controls
+- [ ] Update prestamos.html template to include pagination controls
+- [ ] Update multas.html template to include pagination controls
+- [ ] Update motivos-multa.html template to include pagination controls
+- [ ] Update estados-multa.html template to include pagination controls
+- [ ] Update auditorias-devoluciones.html template to include pagination controls
+- [ ] Update auditorias-titulos.html template to include pagination controls
+- [ ] Thorough testing of pagination in all sections
+- [ ] Verify filters work with pagination
+- [ ] Test navigation between pages and edge cases
