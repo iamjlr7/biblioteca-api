@@ -2,6 +2,9 @@ package com.ej.biblioteca.biblioteca_api.web;
 
 import com.ej.biblioteca.biblioteca_api.model.*;
 import com.ej.biblioteca.biblioteca_api.repo.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -62,8 +65,13 @@ public class AdminController {
 
     // Estudiantes
     @GetMapping("/estudiantes")
-    public String estudiantes(Model model) {
-        model.addAttribute("estudiantes", estudianteRepo.findAll());
+    public String estudiantes(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Estudiante> estudiantesPage = estudianteRepo.findAll(pageable);
+        model.addAttribute("estudiantes", estudiantesPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", estudiantesPage.getTotalPages());
+        model.addAttribute("totalItems", estudiantesPage.getTotalElements());
         model.addAttribute("estudiante", new Estudiante());
         return "admin/estudiantes";
     }
@@ -118,9 +126,21 @@ public class AdminController {
 
     // Libros
     @GetMapping("/libros")
-    public String libros(Model model) {
-        model.addAttribute("libros", libroRepo.findAll());
+    public String libros(Model model, @RequestParam(required = false) String editorial, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Libro> librosPage;
+        if (editorial != null && !editorial.isEmpty()) {
+            librosPage = libroRepo.findByEditorial(editorial, pageable);
+        } else {
+            librosPage = libroRepo.findAll(pageable);
+        }
+        model.addAttribute("libros", librosPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", librosPage.getTotalPages());
+        model.addAttribute("totalItems", librosPage.getTotalElements());
         model.addAttribute("libro", new Libro());
+        model.addAttribute("editoriales", libroRepo.findDistinctEditorials());
+        model.addAttribute("editorialSeleccionada", editorial);
         return "admin/libros";
     }
 
@@ -170,8 +190,13 @@ public class AdminController {
 
     // Autores
     @GetMapping("/autores")
-    public String autores(Model model) {
-        model.addAttribute("autores", autorRepo.findAll());
+    public String autores(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Autor> autoresPage = autorRepo.findAll(pageable);
+        model.addAttribute("autores", autoresPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", autoresPage.getTotalPages());
+        model.addAttribute("totalItems", autoresPage.getTotalElements());
         model.addAttribute("autor", new Autor());
         return "admin/autores";
     }
@@ -224,26 +249,46 @@ public class AdminController {
     // For brevity, I'll add placeholders for the remaining entities
 
     @GetMapping("/ejemplares")
-    public String ejemplares(Model model) {
-        model.addAttribute("ejemplares", ejemplarRepo.findAll());
+    public String ejemplares(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Ejemplar> ejemplaresPage = ejemplarRepo.findAll(pageable);
+        model.addAttribute("ejemplares", ejemplaresPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", ejemplaresPage.getTotalPages());
+        model.addAttribute("totalItems", ejemplaresPage.getTotalElements());
         return "admin/ejemplares";
     }
 
     @GetMapping("/prestamos")
-    public String prestamos(Model model) {
-        model.addAttribute("prestamos", prestamoRepo.findAll());
+    public String prestamos(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Prestamo> prestamosPage = prestamoRepo.findAll(pageable);
+        model.addAttribute("prestamos", prestamosPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", prestamosPage.getTotalPages());
+        model.addAttribute("totalItems", prestamosPage.getTotalElements());
         return "admin/prestamos";
     }
 
     @GetMapping("/multas")
-    public String multas(Model model) {
-        model.addAttribute("multas", multaRepo.findAll());
+    public String multas(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Multa> multasPage = multaRepo.findAll(pageable);
+        model.addAttribute("multas", multasPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", multasPage.getTotalPages());
+        model.addAttribute("totalItems", multasPage.getTotalElements());
         return "admin/multas";
     }
 
     @GetMapping("/motivos-multa")
-    public String motivosMulta(Model model) {
-        model.addAttribute("motivos", motivoMultaRepo.findAll());
+    public String motivosMulta(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<MotivoMulta> motivosPage = motivoMultaRepo.findAll(pageable);
+        model.addAttribute("motivos", motivosPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", motivosPage.getTotalPages());
+        model.addAttribute("totalItems", motivosPage.getTotalElements());
         model.addAttribute("motivo", new MotivoMulta());
         return "admin/motivos-multa";
     }
@@ -293,8 +338,13 @@ public class AdminController {
     }
 
     @GetMapping("/estados-multa")
-    public String estadosMulta(Model model) {
-        model.addAttribute("estados", estadoMultaRepo.findAll());
+    public String estadosMulta(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<EstadoMulta> estadosPage = estadoMultaRepo.findAll(pageable);
+        model.addAttribute("estados", estadosPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", estadosPage.getTotalPages());
+        model.addAttribute("totalItems", estadosPage.getTotalElements());
         model.addAttribute("estado", new EstadoMulta());
         return "admin/estados-multa";
     }
@@ -344,14 +394,24 @@ public class AdminController {
     }
 
     @GetMapping("/auditorias-devoluciones")
-    public String auditoriasDevoluciones(Model model) {
-        model.addAttribute("auditorias", auditoriaDevolucionesRepo.findAll());
+    public String auditoriasDevoluciones(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<AuditoriaDevoluciones> auditoriasPage = auditoriaDevolucionesRepo.findAll(pageable);
+        model.addAttribute("auditorias", auditoriasPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", auditoriasPage.getTotalPages());
+        model.addAttribute("totalItems", auditoriasPage.getTotalElements());
         return "admin/auditorias-devoluciones";
     }
 
     @GetMapping("/auditorias-titulos")
-    public String auditoriasTitulos(Model model) {
-        model.addAttribute("auditorias", auditoriaTituloLibroRepo.findAll());
+    public String auditoriasTitulos(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<AuditoriaTituloLibro> auditoriasPage = auditoriaTituloLibroRepo.findAll(pageable);
+        model.addAttribute("auditorias", auditoriasPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", auditoriasPage.getTotalPages());
+        model.addAttribute("totalItems", auditoriasPage.getTotalElements());
         return "admin/auditorias-titulos";
     }
 }

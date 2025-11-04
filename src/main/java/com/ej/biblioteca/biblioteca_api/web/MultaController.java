@@ -132,8 +132,8 @@ public class MultaController {
             multa.setMotivo(motivo.get());
         }
         // Verificar que el estado existe
-        if (multa.getEstado() != null && multa.getEstado().getIdEstado() != null) {
-            Optional<EstadoMulta> estado = estadoMultaRepo.findById(multa.getEstado().getIdEstado());
+        if (multa.getEstado() != null && multa.getEstado().getIdEstadoMulta() != null) {
+            Optional<EstadoMulta> estado = estadoMultaRepo.findById(multa.getEstado().getIdEstadoMulta());
             if (estado.isEmpty()) {
                 return ResponseEntity.badRequest().build();
             }
@@ -192,8 +192,8 @@ public class MultaController {
             }
             multa.setMotivo(motivo.get());
         }
-        if (multa.getEstado() != null && multa.getEstado().getIdEstado() != null) {
-            Optional<EstadoMulta> estado = estadoMultaRepo.findById(multa.getEstado().getIdEstado());
+        if (multa.getEstado() != null && multa.getEstado().getIdEstadoMulta() != null) {
+            Optional<EstadoMulta> estado = estadoMultaRepo.findById(multa.getEstado().getIdEstadoMulta());
             if (estado.isEmpty()) {
                 return ResponseEntity.badRequest().build();
             }
